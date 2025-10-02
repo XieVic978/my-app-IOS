@@ -7,10 +7,17 @@
 
 import SwiftUI
 import SwiftData
+import Supabase
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var items: [Item]
+    
+
+    let client = SupabaseClient(
+        supabaseURL: URL(string: "https://pvzvohjckphvvrgegvjw.supabase.co")!,
+        supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB2enZvaGpja3BodnZyZ2Vndmp3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkyOTA1MzcsImV4cCI6MjA3NDg2NjUzN30.RRwDaMr3GUnQioToTbJgSKAFI8ML8uuHTvNmVmmrkVk"
+    )
 
     var body: some View {
         NavigationSplitView {
